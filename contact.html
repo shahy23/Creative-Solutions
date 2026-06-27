@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Solutions – Contact</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="contact.css" />
+  <script src="https://kit.fontawesome.com/f18fe267cc.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <img src="Images/logo cs.png" alt="Creative Solutions Logo" />
+    <h1>Creative Solutions</h1>
+  </a>
+  <div class="list">
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <span class="eyebrow">Get In Touch</span>
+    <h1>Let's Build <span>Something Great</span></h1>
+    <p>Whether you have a clear brief or just an idea — we'd love to hear from you. Typical reply within 24 hours.</p>
+  </div>
+</section>
+
+<!-- CONTACT BODY -->
+<section class="contact-section">
+  <div class="contact-wrapper">
+
+    <!-- FORM -->
+    <div class="contact-form-box">
+      <h2>Send Us a Message</h2>
+      <p>Tell us about your project and we'll get back to you with a plan and a quote.</p>
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="contactName" placeholder="e.g. Sarah Ahmed" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="contactEmail" placeholder="you@company.com" />
+      </div>
+      <div class="form-group">
+        <label>Service You're Interested In</label>
+        <select id="contactService">
+          <option value="">— Select a service —</option>
+          <option>Web Development</option>
+          <option>Brand & UI Design</option>
+          <option>Mobile App Development</option>
+          <option>Digital Marketing</option>
+          <option>Other / Not Sure Yet</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea id="contactMessage" rows="5" placeholder="Tell us a bit about your project, timeline, and budget..."></textarea>
+      </div>
+
+      <button class="btn-primary send-btn" onclick="sendMessage()">
+        <i class="fa-solid fa-paper-plane"></i> Send Message
+      </button>
+      <div id="formStatus" class="form-status"></div>
+    </div>
+
+    <!-- INFO PANEL -->
+    <div class="contact-info-box">
+      <h2>Find Us On</h2>
+
+      <a href="https://facebook.com" target="_blank" class="social-row facebook">
+        <div class="social-icon"><i class="fa-brands fa-facebook-f"></i></div>
+        <div>
+          <h4>Facebook</h4>
+          <p>Follow us for news, projects, and behind-the-scenes content</p>
+          <span>facebook.com/creativesolutions</span>
+        </div>
+      </a>
+
+      <a href="https://instagram.com" target="_blank" class="social-row instagram">
+        <div class="social-icon"><i class="fa-brands fa-instagram"></i></div>
+        <div>
+          <h4>Instagram</h4>
+          <p>Explore our design work, case studies, and visual inspiration</p>
+          <span>@creativesolutions_studio</span>
+          
+        </div>
+      </a>
+
+      <a href="mailto:hello@creativesolutions.com" class="social-row email">
+        <div class="social-icon"><i class="fa-solid fa-envelope"></i></div>
+        <div>
+          <h4>Email</h4>
+          <p>Prefer email? We check our inbox daily and reply fast</p>
+          <span>hello@creativesolutions.com</span>
+        </div>
+      </a>
+
+      <a href="https://linkedin.com" target="_blank" class="social-row linkedin">
+        <div class="social-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+        <div>
+          <h4>LinkedIn</h4>
+          <p>Connect professionally and explore our company page</p>
+          <span>linkedin.com/company/creativesolutions</span>
+        </div>
+      </a>
+
+      <div class="info-detail">
+        <i class="fa-solid fa-clock"></i>
+        <p>Office Hours: Monday – Friday, 9 AM – 6 PM (EET)</p>
+      </div>
+      <div class="info-detail">
+        <i class="fa-solid fa-location-dot"></i>
+        <p>Cairo, Egypt — serving clients globally</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-heading">
+    <h2>Common Questions</h2>
+    <div class="line"></div>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        How long does a typical project take? <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="faq-a">
+        <p>Simple websites take 2–4 weeks. Full web applications and brand projects typically run 6–12 weeks depending on scope. We'll give you a precise timeline after our initial discovery call.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        Do you work with clients outside Egypt? <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="faq-a">
+        <p>Absolutely. Most of our clients are international. We work across time zones and hold video calls at mutually convenient times. All deliverables are shared digitally.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        What information do you need to start? <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="faq-a">
+        <p>Just your core idea and goals — we'll handle the rest during discovery. If you have references, brand assets, or a brief ready, even better, but they're not required to kick things off.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        Do you offer post-launch support? <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="faq-a">
+        <p>Yes. All projects include a 30-day support window post-launch. We also offer monthly retainer packages for ongoing maintenance, updates, and growth optimization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 <span>Creative Solutions</span>. All rights reserved.</p>
+  <p>  <span>Shahinda Eldawi</span>. </p>
+</footer>
+
+<script>
+function sendMessage() {
+  const name    = document.getElementById('contactName').value.trim();
+  const email   = document.getElementById('contactEmail').value.trim();
+  const message = document.getElementById('contactMessage').value.trim();
+  const status  = document.getElementById('formStatus');
+
+  if (!name || !email || !message) {
+    status.textContent = 'Please fill in your name, email, and message.';
+    status.className = 'form-status error';
+    return;
+  }
+  if (!/\S+@\S+\.\S+/.test(email)) {
+    status.textContent = 'Please enter a valid email address.';
+    status.className = 'form-status error';
+    return;
+  }
+
+  status.textContent = '✓ Message sent! We\'ll be in touch within 24 hours.';
+  status.className = 'form-status success';
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactMessage').value = '';
+  document.getElementById('contactService').value = '';
+}
+
+function toggleFAQ(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>

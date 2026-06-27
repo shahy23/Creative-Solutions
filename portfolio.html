@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Solutions – Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="portfolio.css" />
+  <script src="https://kit.fontawesome.com/f18fe267cc.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <img src="Images/logo cs.png" alt="Creative Solutions Logo" />
+    <h1>Creative Solutions</h1>
+  </a>
+  <div class="list">
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <span class="eyebrow">Our Work</span>
+    <h1>Projects That <span>Speak for Themselves</span></h1>
+    <p>Over 200 projects delivered across industries. Here's a selection of the work we're most proud of.</p>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<section class="filter-section">
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="web">Web Dev</button>
+    <button class="filter-btn" data-filter="design">Design</button>
+    <button class="filter-btn" data-filter="mobile">Mobile</button>
+    <button class="filter-btn" data-filter="marketing">Marketing</button>
+  </div>
+</section>
+
+<!-- PORTFOLIO GRID -->
+<section class="portfolio-grid-section">
+  <div class="portfolio-grid" id="portfolioGrid">
+
+    <div class="pcard" data-cat="web">
+      <div class="pcard-img">
+        <img src="Images/pexels-markus-winkler-1430818-30885764.jpg" alt="E-Commerce Platform" />
+        <div class="pcard-overlay">
+          <span class="pcard-tag">Web Development</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <h3>ShopNova — E-Commerce Platform</h3>
+        <p>A full-featured Shopify alternative built from scratch for a fashion brand, handling 10,000+ daily orders with 99.98% uptime.</p>
+        <div class="pcard-meta">
+          <span><i class="fa-solid fa-calendar"></i> Q2 2024</span>
+          <span><i class="fa-solid fa-arrow-up-right-dots"></i> +65% revenue</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" data-cat="design">
+      <div class="pcard-img">
+        <img src="Images/pexels-pixabay-221043.jpg" alt="Branding Project" />
+        <div class="pcard-overlay">
+          <span class="pcard-tag">Brand Identity</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <h3>Velour — Luxury Brand Identity</h3>
+        <p>Complete visual identity for a luxury skincare brand — logo, typography, packaging guidelines, and a 60-page brand book.</p>
+        <div class="pcard-meta">
+          <span><i class="fa-solid fa-calendar"></i> Q4 2023</span>
+          <span><i class="fa-solid fa-arrow-up-right-dots"></i> +40% brand recall</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" data-cat="mobile">
+      <div class="pcard-img">
+        <img src="Images/pexels-pixabay-39284.jpg" alt="Mobile App" />
+        <div class="pcard-overlay">
+          <span class="pcard-tag">Mobile App</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <h3>MoveIt — Fitness App</h3>
+        <p>A React Native fitness tracker for iOS and Android with real-time coaching, habit streaks, and a social challenge layer.</p>
+        <div class="pcard-meta">
+          <span><i class="fa-solid fa-calendar"></i> Q1 2024</span>
+          <span><i class="fa-solid fa-arrow-up-right-dots"></i> 50K downloads</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" data-cat="marketing">
+      <div class="pcard-img">
+        <img src="Images/pexels-mikhail-nilov-7988081.jpg" alt="Marketing Campaign" />
+        <div class="pcard-overlay">
+          <span class="pcard-tag">Digital Marketing</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <h3>NexusGrow — SEO & Paid Ads</h3>
+        <p>A 6-month multi-channel campaign that tripled organic traffic and reduced cost-per-acquisition by 38% via Google & Meta.</p>
+        <div class="pcard-meta">
+          <span><i class="fa-solid fa-calendar"></i> Q3 2023</span>
+          <span><i class="fa-solid fa-arrow-up-right-dots"></i> 3× organic traffic</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" data-cat="design">
+      <div class="pcard-img">
+        <img src="Images/pexels-dg1streetphoto-25078886.jpg" alt="UI Design" />
+        <div class="pcard-overlay">
+          <span class="pcard-tag">UI/UX Design</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <h3>Orb Dashboard — SaaS Analytics UI</h3>
+        <p>A data-heavy analytics dashboard redesigned from the ground up — clarity, speed, and zero training required for new users.</p>
+        <div class="pcard-meta">
+          <span><i class="fa-solid fa-calendar"></i> Q2 2023</span>
+          <span><i class="fa-solid fa-arrow-up-right-dots"></i> −55% support tickets</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" data-cat="web">
+      <div class="pcard-img">
+        <img src="Images/pexels-fotios-photos-16129700.jpg" alt="Web App" />
+        <div class="pcard-overlay">
+          <span class="pcard-tag">Web Application</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <h3>Clarit — Legal Document Platform</h3>
+        <p>A secure SaaS platform for law firms to manage, annotate, and e-sign documents with an audit trail and role permissions.</p>
+        <div class="pcard-meta">
+          <span><i class="fa-solid fa-calendar"></i> Q4 2024</span>
+          <span><i class="fa-solid fa-arrow-up-right-dots"></i> 120 firm subscribers</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" data-cat="mobile">
+      <div class="pcard-img">
+        <img src="Images/pexels-vignesh-sy-1264301-2408145.jpg" alt="Mobile App Design" />
+        <div class="pcard-overlay">
+          <span class="pcard-tag">App Design</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <h3>MapLocal — Travel Discovery App</h3>
+        <p>Curated local experience discovery app for travelers, featuring offline maps, itinerary builder, and community reviews.</p>
+        <div class="pcard-meta">
+          <span><i class="fa-solid fa-calendar"></i> Q1 2025</span>
+          <span><i class="fa-solid fa-arrow-up-right-dots"></i> 4.8★ App Store</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" data-cat="marketing">
+      <div class="pcard-img">
+        <img src="Images/pexels-julesgermainformel-36625842.jpg" alt="Email Marketing" />
+        <div class="pcard-overlay">
+          <span class="pcard-tag">Email Marketing</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <h3>PulseRetail — Email Automation</h3>
+        <p>End-to-end Klaviyo setup for a retail brand — abandoned cart sequences, post-purchase flows, and loyalty campaigns driving $120K+ MRR.</p>
+        <div class="pcard-meta">
+          <span><i class="fa-solid fa-calendar"></i> Q3 2024</span>
+          <span><i class="fa-solid fa-arrow-up-right-dots"></i> 48% open rate</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <h2>Your Project Could Be Next</h2>
+  <p>Let's build something you'll be proud to add to your portfolio — and ours.</p>
+  <a href="contact.html" class="btn-primary">Start a Project</a>
+</section>
+
+<footer>
+  <p>&copy; 2026 <span>Creative Solutions</span>. All rights reserved.</p>
+  <p>  <span>Shahinda Eldawi</span>. </p>
+</footer>
+
+<script>
+  const btns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.pcard');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.cat === filter) {
+          card.style.display = 'block';
+          card.style.animation = 'fadeIn 0.4s ease';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

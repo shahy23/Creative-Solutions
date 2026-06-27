@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative Solutions – Sign In</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+    <script
+      src="https://kit.fontawesome.com/f18fe267cc.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body class="auth-body">
+    <div class="auth-layout">
+      <!-- LEFT PANEL (branding) -->
+      <div class="auth-brand">
+        <a href="index.html" class="brand-logo">
+          <img src="Images/logo cs.png" alt="Logo" />
+          <span>Creative Solutions</span>
+        </a>
+        <div class="brand-content">
+          <h2>Turn your ideas into <span>digital reality</span></h2>
+          <p>
+            Join hundreds of businesses who trust us to design, build, and grow
+            their digital presence.
+          </p>
+          <div class="brand-stats">
+            <div class="bstat">
+              <strong>200+</strong><span>Projects delivered</span>
+            </div>
+            <div class="bstat">
+              <strong>98%</strong><span>Client satisfaction</span>
+            </div>
+            <div class="bstat">
+              <strong>8+</strong><span>Years in business</span>
+            </div>
+          </div>
+        </div>
+        <p class="brand-footer">
+          © 2025 Creative Solutions. All rights reserved.
+        </p>
+      </div>
+
+      <!-- RIGHT PANEL (form) -->
+      <div class="auth-form-panel">
+        <div class="auth-card">
+          <!-- TABS -->
+          <div class="auth-tabs">
+            <button
+              class="tab active"
+              id="loginTab"
+              onclick="switchTab('login')"
+            >
+              Sign In
+            </button>
+            <button class="tab" id="signupTab" onclick="switchTab('signup')">
+              Create Account
+            </button>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <div id="loginForm" class="auth-form">
+            <h2>Welcome back</h2>
+            <p>Sign in to your Creative Solutions account</p>
+
+            <div class="form-group">
+              <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+              <input
+                type="email"
+                id="loginEmail"
+                placeholder="you@company.com"
+              />
+            </div>
+            <div class="form-group">
+              <label><i class="fa-solid fa-lock"></i> Password</label>
+              <div class="input-with-eye">
+                <input
+                  type="password"
+                  id="loginPassword"
+                  placeholder="Enter your password"
+                />
+                <button
+                  class="eye-btn"
+                  onclick="togglePass('loginPassword', this)"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="remember" />
+                <span>Remember me</span>
+              </label>
+              <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <button class="btn-primary auth-btn" onclick="handleLogin()">
+              <i class="fa-solid fa-right-to-bracket"></i> Sign In
+            </button>
+
+            <div id="loginStatus" class="auth-status"></div>
+
+            <div class="divider"><span>or continue with</span></div>
+
+            <div class="social-auth">
+              <button class="social-btn" onclick="socialLogin('Google')">
+                <i class="fa-brands fa-google"></i> Google
+              </button>
+              <button class="social-btn" onclick="socialLogin('Facebook')">
+                <i class="fa-brands fa-facebook-f"></i> Facebook
+              </button>
+            </div>
+          </div>
+
+          <!-- SIGN UP FORM -->
+          <div id="signupForm" class="auth-form hidden">
+            <h2>Create your account</h2>
+            <p>Start building with Creative Solutions today</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label><i class="fa-solid fa-user"></i> First Name</label>
+                <input type="text" id="signupFirst" placeholder="Sarah" />
+              </div>
+              <div class="form-group">
+                <label><i class="fa-solid fa-user"></i> Last Name</label>
+                <input type="text" id="signupLast" placeholder="Ahmed" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+              <input
+                type="email"
+                id="signupEmail"
+                placeholder="you@company.com"
+              />
+            </div>
+            <div class="form-group">
+              <label><i class="fa-solid fa-lock"></i> Password</label>
+              <div class="input-with-eye">
+                <input
+                  type="password"
+                  id="signupPassword"
+                  placeholder="Min. 8 characters"
+                />
+                <button
+                  class="eye-btn"
+                  onclick="togglePass('signupPassword', this)"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+              <div class="password-strength" id="strengthBar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <span class="strength-label" id="strengthLabel"></span>
+            </div>
+            <div class="form-group">
+              <label><i class="fa-solid fa-lock"></i> Confirm Password</label>
+              <div class="input-with-eye">
+                <input
+                  type="password"
+                  id="signupConfirm"
+                  placeholder="Repeat password"
+                />
+                <button
+                  class="eye-btn"
+                  onclick="togglePass('signupConfirm', this)"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <label class="checkbox-label terms-label">
+              <input type="checkbox" id="agreeTerms" />
+              <span
+                >I agree to the <a href="#">Terms of Service</a> and
+                <a href="#">Privacy Policy</a></span
+              >
+            </label>
+
+            <button class="btn-primary auth-btn" onclick="handleSignup()">
+              <i class="fa-solid fa-user-plus"></i> Create Account
+            </button>
+
+            <div id="signupStatus" class="auth-status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ─── Simple in-memory user store ─── */
+      const users = JSON.parse(localStorage.getItem("cs_users") || "[]");
+
+      function saveUsers() {
+        localStorage.setItem("cs_users", JSON.stringify(users));
+      }
+
+      /* ─── Tab switching ─── */
+      function switchTab(tab) {
+        document
+          .getElementById("loginForm")
+          .classList.toggle("hidden", tab !== "login");
+        document
+          .getElementById("signupForm")
+          .classList.toggle("hidden", tab !== "signup");
+        document
+          .getElementById("loginTab")
+          .classList.toggle("active", tab === "login");
+        document
+          .getElementById("signupTab")
+          .classList.toggle("active", tab === "signup");
+        clearStatuses();
+      }
+
+      function clearStatuses() {
+        ["loginStatus", "signupStatus"].forEach((id) => {
+          const el = document.getElementById(id);
+          el.className = "auth-status";
+          el.textContent = "";
+        });
+      }
+
+      /* ─── Password visibility ─── */
+      function togglePass(inputId, btn) {
+        const input = document.getElementById(inputId);
+        const isText = input.type === "text";
+        input.type = isText ? "password" : "text";
+        btn.querySelector("i").className = isText
+          ? "fa-solid fa-eye"
+          : "fa-solid fa-eye-slash";
+      }
+
+      /* ─── Password strength ─── */
+      document.addEventListener("DOMContentLoaded", () => {
+        const pwInput = document.getElementById("signupPassword");
+        if (pwInput) {
+          pwInput.addEventListener("input", function () {
+            const val = this.value;
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+            const fill = document.getElementById("strengthFill");
+            const label = document.getElementById("strengthLabel");
+            const pct = (score / 4) * 100;
+            fill.style.width = pct + "%";
+            const levels = ["", "Weak", "Fair", "Good", "Strong"];
+            const colors = ["", "#e63946", "#f4a261", "#2a9d8f", "#2dc653"];
+            fill.style.background = colors[score] || "transparent";
+            label.textContent = levels[score] || "";
+            label.style.color = colors[score] || "";
+          });
+        }
+      });
+
+      /* ─── LOGIN ─── */
+      function handleLogin() {
+        const email = document.getElementById("loginEmail").value.trim();
+        const pass = document.getElementById("loginPassword").value;
+        const status = document.getElementById("loginStatus");
+
+        if (!email || !pass) {
+          return showStatus(status, "Please fill in all fields.", "error");
+        }
+
+        const user = users.find(
+          (u) => u.email === email && u.password === pass,
+        );
+        if (!user) {
+          return showStatus(
+            status,
+            "Incorrect email or password. Please try again.",
+            "error",
+          );
+        }
+
+        showStatus(
+          status,
+          `✓ Welcome back, ${user.firstName}! Redirecting...`,
+          "success",
+        );
+        setTimeout(() => (window.location.href = "index.html"), 1400);
+      }
+
+      /* ─── SIGN UP ─── */
+      function handleSignup() {
+        const first = document.getElementById("signupFirst").value.trim();
+        const last = document.getElementById("signupLast").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+        const pass = document.getElementById("signupPassword").value;
+        const confirm = document.getElementById("signupConfirm").value;
+        const agreed = document.getElementById("agreeTerms").checked;
+        const status = document.getElementById("signupStatus");
+
+        if (!first || !last || !email || !pass || !confirm) {
+          return showStatus(status, "Please fill in all fields.", "error");
+        }
+        if (!/\S+@\S+\.\S+/.test(email)) {
+          return showStatus(
+            status,
+            "Please enter a valid email address.",
+            "error",
+          );
+        }
+        if (pass.length < 8) {
+          return showStatus(
+            status,
+            "Password must be at least 8 characters.",
+            "error",
+          );
+        }
+        if (pass !== confirm) {
+          return showStatus(status, "Passwords do not match.", "error");
+        }
+        if (!agreed) {
+          return showStatus(
+            status,
+            "Please agree to the Terms of Service.",
+            "error",
+          );
+        }
+        if (users.find((u) => u.email === email)) {
+          return showStatus(
+            status,
+            "An account with this email already exists.",
+            "error",
+          );
+        }
+
+        users.push({ firstName: first, lastName: last, email, password: pass });
+        saveUsers();
+        showStatus(
+          status,
+          `✓ Account created! Welcome, ${first}. Redirecting...`,
+          "success",
+        );
+        setTimeout(() => (window.location.href = "index.html"), 1400);
+      }
+
+      /* ─── SOCIAL ─── */
+      function socialLogin(provider) {
+        const status = document.getElementById("loginStatus");
+        status.className = "auth-status info";
+        status.textContent = `${provider} login is not connected in this demo.`;
+      }
+
+      function showStatus(el, msg, type) {
+        el.textContent = msg;
+        el.className = "auth-status " + type;
+      }
+    </script>
+  </body>
+</html>
